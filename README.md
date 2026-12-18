@@ -382,3 +382,5 @@ real saved analysis records and its Clear History button removes them.
    confidence/uncertainty handling.
 4. Carefully bounded indoor guidance, followed by supervised accessibility
    and safety validation.
+#   p r o j e c t - S E E  
+ 
