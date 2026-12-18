@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Personalized settings — Project SEE</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/settings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to settings</a>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">SEE</div>
+    <div>
+      <p class="eyebrow">PROJECT SEE</p>
+      <h1 data-i18n="title">Personalized settings</h1>
+      <p class="tagline">Drishti AI</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <p><a href="/" data-i18n="backToAssistant">Back to assistant</a></p>
+    <p><a href="/history">View analysis history</a></p>
+    <form id="settings-form" class="settings-form panel">
+      <fieldset>
+        <legend data-i18n="profileHeading">Local profile</legend>
+        <div class="settings-grid">
+          <label for="profile-username" data-i18n="profileName">Profile name (optional)</label>
+          <input id="profile-username" type="text" maxlength="80" autocomplete="name">
+          <span></span>
+          <button id="save-profile" class="button button-secondary" type="button" disabled
+            data-i18n="saveProfile">Save profile</button>
+        </div>
+        <p id="profile-status" class="message" role="status" aria-live="polite"></p>
+        <p class="help-text" lang="en">
+          This optional name is stored locally in the Users table and linked to
+          future analysis history. It is not a login account. Leave it blank
+          and save to remove the active profile; existing history is retained.
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="languageHeading">Language and speech</legend>
+        <div class="settings-grid">
+          <label for="interface-language" data-i18n="interfaceLanguage">Interface language</label>
+          <select id="interface-language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <label for="speech-language" data-i18n="speechLanguage">Speech language</label>
+          <select id="speech-language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <label for="speech-voice" data-i18n="speechVoice">Speech voice</label>
+          <select id="speech-voice">
+            <option value="" data-i18n="systemVoice">System voice for selected language</option>
+          </select>
+
+          <label for="speech-rate" data-i18n="speechRate">Speech speed</label>
+          <div class="range-control">
+            <input id="speech-rate" type="range" min="0.5" max="2" step="0.1" value="1">
+            <output id="speech-rate-value" for="speech-rate">1.0×</output>
+          </div>
+
+          <label for="automatic-speech" data-i18n="automaticSpeech">Speak answers automatically</label>
+          <input id="automatic-speech" type="checkbox" checked>
+
+          <label for="ocr-language" data-i18n="ocrLanguage">OCR language</label>
+          <select id="ocr-language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <span></span>
+          <button id="test-voice" class="button button-secondary" type="button"
+            data-i18n="testVoice">Test selected voice</button>
+        </div>
+        <p id="voice-status" class="message" role="status" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="accessibilityHeading">Display and accessibility</legend>
+        <div class="settings-grid">
+          <label for="font-size" data-i18n="fontSize">Text size</label>
+          <select id="font-size">
+            <option value="18">18 px</option>
+            <option value="20">20 px</option>
+            <option value="24">24 px</option>
+            <option value="28">28 px</option>
+          </select>
+
+          <label for="high-contrast" data-i18n="highContrast">High contrast mode</label>
+          <input id="high-contrast" type="checkbox">
+
+          <label for="spoken-confirmations" data-i18n="spokenConfirmations">Brief action confirmations</label>
+          <input id="spoken-confirmations" type="checkbox" checked>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="analysisHeading">Analysis preferences</legend>
+        <div class="settings-grid">
+          <label for="analysis-interval" data-i18n="analysisInterval">
+            Minimum interval between AI image analyses
+          </label>
+          <select id="analysis-interval">
+            <option value="0" data-i18n="noInterval">No additional delay</option>
+            <option value="5" data-i18n="seconds5">5 seconds</option>
+            <option value="15" data-i18n="seconds15">15 seconds</option>
+            <option value="30" data-i18n="seconds30">30 seconds</option>
+            <option value="60" data-i18n="seconds60">60 seconds</option>
+          </select>
+
+          <label for="capture-resolution" data-i18n="captureResolution">
+            Maximum captured image dimension
+          </label>
+          <select id="capture-resolution" aria-describedby="capture-resolution-note">
+            <option value="480">480 px</option>
+            <option value="720">720 px</option>
+            <option value="960">960 px</option>
+            <option value="1280">1280 px (default)</option>
+          </select>
+
+          <label for="object-confidence" data-i18n="objectConfidence">
+            Object detection confidence threshold
+          </label>
+          <div class="range-control">
+            <input id="object-confidence" type="range" min="0.1" max="0.9"
+              step="0.05" value="0.5" aria-describedby="confidence-note">
+            <output id="object-confidence-value" for="object-confidence">0.50</output>
+          </div>
+        </div>
+        <p id="capture-resolution-note" class="help-text" data-i18n="captureResolutionNote">
+          Lower resolutions upload less image data but can make small objects and text harder to identify. 1280 px is the quality-preserving default.
+        </p>
+        <p id="confidence-note" class="help-text" lang="en">
+          Saved for compatibility. The vision-language model does not provide
+          calibrated per-object confidence scores, so this value is not applied
+          to its object descriptions.
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="privacyHeading">Privacy</legend>
+        <div class="settings-grid">
+          <label for="camera-processing" data-i18n="cameraProcessing">
+            Allow camera preview and local image analysis
+          </label>
+          <input id="camera-processing" type="checkbox" checked>
+
+          <label for="save-history" data-i18n="saveHistory">
+            Save analysis text in this device's database
+          </label>
+          <input id="save-history" type="checkbox">
+        </div>
+        <p class="help-text" lang="en">
+          The camera starts only after you activate a camera control or say
+          “Start camera” through consented push-to-talk. Images are processed
+          only after consent and are not written to disk by Project SEE.
+          Ollama must run on this device; remote model hosts are blocked.
+          Tesseract runs locally. Project SEE does not capture or upload
+          microphone audio on its server. Optional push-to-talk commands use
+          the browser speech-recognition service, which may process audio
+          outside this app. Speech synthesis uses browser/operating-system
+          voices; some voice providers may have separate privacy practices.
+        </p>
+        <p id="delete-data-note" class="help-text" lang="en">
+          Saved question/answer text is off by default and is retained only when
+          enabled (up to 100 entries). Clear History removes those entries.
+          Delete Saved Data removes history, resets preferences, and clears
+          temporary server-side answer/task results. Images in an open browser
+          tab must be cleared with “Clear image and conversation” or by closing
+          that tab.
+        </p>
+      </fieldset>
+
+      <div class="button-row">
+        <button id="save-settings" class="button button-primary" type="submit"
+          data-i18n="saveSettings">Save settings</button>
+        <button id="reset-settings" class="button button-secondary" type="button"
+          data-i18n="resetSettings">Reset settings</button>
+        <button id="delete-data" class="button button-secondary" type="button"
+          aria-describedby="delete-data-note" data-i18n="deleteData" disabled>
+          Delete Saved Data
+        </button>
+      </div>
+      <p id="settings-status" class="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="panel" aria-labelledby="history-heading">
+      <div class="section-heading">
+        <h2 id="history-heading" data-i18n="historyHeading">Saved analysis history</h2>
+        <button id="clear-history" class="button button-secondary" type="button"
+          data-i18n="clearHistory" disabled>Clear history</button>
+      </div>
+      <p id="history-status" class="message" role="status" aria-live="polite"></p>
+      <ol id="analysis-history" class="history-list"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p lang="en">Project SEE · Indoor-first prototype · Use only with a sighted safety partner.</p>
+  </footer>
+</body>
+</html>

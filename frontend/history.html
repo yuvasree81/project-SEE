@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Analysis history — Project SEE</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/history.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to history</a>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">SEE</div>
+    <div>
+      <p class="eyebrow">PROJECT SEE</p>
+      <h1>Analysis history</h1>
+      <p class="tagline">Drishti AI</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav aria-label="Project SEE pages">
+      <a href="/">Back to assistant</a> ·
+      <a href="/settings">Personalized settings</a>
+    </nav>
+    <section class="panel" aria-labelledby="history-heading">
+      <div class="section-heading">
+        <h2 id="history-heading">Saved analysis records</h2>
+        <button id="clear-history" class="button button-secondary" type="button" disabled>
+          Clear analysis history
+        </button>
+      </div>
+      <p class="help-text" lang="en">
+        Analysis records are saved only when “Save analysis text” is enabled in
+        Settings. This page contains text summaries only; raw images and videos
+        are not saved.
+      </p>
+      <p id="database-status" class="message" role="status" aria-live="polite">
+        Checking local database connection…
+      </p>
+      <p id="history-status" class="message" role="status" aria-live="polite">
+        Loading saved analysis records…
+      </p>
+      <ol id="analysis-history" class="history-list" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p lang="en">Project SEE · Indoor-first prototype · Use only with a sighted safety partner.</p>
+  </footer>
+</body>
+</html>

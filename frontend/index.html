@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Project SEE — Drishti AI</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="app-sidebar" aria-label="Project SEE navigation">
+      <a class="sidebar-brand" href="/" aria-label="Project SEE Drishti AI home">
+        <span class="brand-mark" aria-hidden="true">SEE</span>
+        <span class="brand-copy">
+          <span class="eyebrow">PROJECT SEE</span>
+          <span class="brand-name">Drishti AI</span>
+          <span class="brand-tagline">See the World Through Sound.</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="sidebar-link is-active" href="#overview" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span class="nav-label" data-i18n="dashboardNav">Dashboard</span>
+        </a>
+        <a class="sidebar-link" href="#camera-panel">
+          <span class="nav-icon" aria-hidden="true">◉</span>
+          <span class="nav-label" data-i18n="visionNav">Vision</span>
+        </a>
+        <a class="sidebar-link" href="#speech-panel">
+          <span class="nav-icon" aria-hidden="true">♫</span>
+          <span class="nav-label" data-i18n="voiceNav">Voice output</span>
+        </a>
+        <a class="sidebar-link" href="/history">
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span class="nav-label" data-i18n="historyNav">History</span>
+        </a>
+        <a class="sidebar-link" href="/settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span class="nav-label" data-i18n="settings">Settings</span>
+        </a>
+        <a class="sidebar-link" href="#safety-notice">
+          <span class="nav-icon" aria-hidden="true">ⓘ</span>
+          <span class="nav-label" data-i18n="safetyNav">Safety information</span>
+        </a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="local-indicator" aria-hidden="true"></span>
+        <div>
+          <strong>Local-first prototype</strong>
+          <span>Images are analyzed only after consent.</span>
+        </div>
+      </div>
+      <a class="sidebar-settings-link" href="/settings">Personalize your experience</a>
+    </aside>
+
+    <div class="app-main">
+      <header class="site-header">
+        <div class="page-heading">
+          <p class="eyebrow">PROJECT SEE · DRISHTI AI</p>
+          <h1>Dashboard</h1>
+          <p class="tagline">Your accessible, on-demand visual assistant.</p>
+        </div>
+        <div class="header-actions">
+          <span class="session-badge">
+            <span class="session-dot" aria-hidden="true"></span>
+            <span>Private session · This device</span>
+          </span>
+          <a class="header-link" href="/settings" aria-label="Open personalized settings">
+            <span aria-hidden="true">⚙</span> Settings
+          </a>
+        </div>
+      </header>
+
+  <details id="app-settings" class="settings panel">
+    <summary data-i18n="settings">Settings</summary>
+    <div class="settings-grid">
+      <label for="interface-language" data-i18n="interfaceLanguage">Interface and AI response language</label>
+      <select id="interface-language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <label for="speech-language" data-i18n="speechLanguage">Preferred speech language</label>
+      <select id="speech-language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <label for="ocr-language" data-i18n="ocrLanguage">Text recognition language (Tesseract)</label>
+      <select id="ocr-language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <label for="font-size" data-i18n="fontSize">Text size</label>
+      <select id="font-size">
+        <option value="18" data-i18n="fontDefault">Default (18 px)</option>
+        <option value="20" data-i18n="fontLarge">Large (20 px)</option>
+        <option value="24" data-i18n="fontLarger">Larger (24 px)</option>
+        <option value="28" data-i18n="fontLargest">Largest (28 px)</option>
+      </select>
+      <label for="high-contrast" data-i18n="highContrast">High contrast mode</label>
+      <input id="high-contrast" type="checkbox">
+      <label for="spoken-confirmations" data-i18n="spokenConfirmations">Speak brief action confirmations</label>
+      <input id="spoken-confirmations" type="checkbox" checked>
+    </div>
+    <p class="help-text settings-note" data-i18n="settingsNote">
+      Language preferences are saved in this browser.
+      Safety, consent, service-failure, and movement-limitation messages remain
+      in English until human-reviewed translations are available. AI answer
+      translations can be inaccurate. Text recognition uses the selected
+      Tesseract language data.
+    </p>
+    <p class="help-text" data-i18n="speechAndOcrNote">
+      AI answers use the preferred speech language. OCR text is not translated
+      and is spoken using the selected OCR language when a matching voice exists.
+    </p>
+    <p><a href="/settings" data-i18n="openSettings">Open all personalized settings</a></p>
+    <p><a href="/history">View analysis history</a></p>
+    <p id="voice-availability" class="message" role="status" aria-live="polite">
+      Checking browser speech voices…
+    </p>
+    <p id="settings-status" class="message" role="status" aria-live="polite"></p>
+    <div class="shortcut-help" aria-labelledby="shortcut-heading">
+      <h2 id="shortcut-heading" data-i18n="keyboardShortcuts">Keyboard shortcuts</h2>
+      <ul>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> — <span data-i18n="shortcutStart">Start assistant/camera</span></li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> — <span data-i18n="shortcutRead">Read text from captured image</span></li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> — <span data-i18n="shortcutRepeat">Repeat last speech</span></li>
+      </ul>
+      <p class="help-text" data-i18n="shortcutHint">Shortcuts do not run while typing in a text field.</p>
+    </div>
+  </details>
+
+  <main id="main-content">
+    <section id="overview" class="assistant-launch panel" aria-labelledby="launch-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">ON-DEMAND VISUAL ASSISTANCE</p>
+        <h2 id="launch-heading">Understand the scene around you</h2>
+        <p class="help-text">
+          Start your camera when you choose. Capture a still image to ask a
+          question, identify visible objects, describe the scene, or read text
+          using local services configured on this device.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-secondary" href="#camera-panel">Open vision tools</a>
+          <a class="text-link" href="/settings">Personalize settings <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-control">
+        <span class="hero-icon" aria-hidden="true">◉</span>
+        <button id="start-assistant" class="button button-primary start-assistant-button"
+          type="button" aria-pressed="false" aria-controls="camera-panel"
+          aria-describedby="assistant-launch-help" aria-keyshortcuts="Alt+Shift+C"
+          data-i18n="startAssistant">
+          Start Assistant
+        </button>
+        <p id="assistant-launch-help" class="help-text" data-i18n="launchHelp">
+          Starts the camera for a still image. Pause to stop camera access.
+        </p>
+      </div>
+      <p id="assistant-control-status" class="message hero-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel service-panel" aria-labelledby="service-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="serviceStatus">SERVICE STATUS</p>
+          <h2 id="service-heading">Your system status</h2>
+        </div>
+        <span class="status-caption">Live checks · No demo data</span>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <span class="service-symbol" aria-hidden="true">⌂</span>
+          <span class="service-name">Project SEE server</span>
+          <strong id="server-status">Checking…</strong>
+        </div>
+        <div class="service-card">
+          <span class="service-symbol" aria-hidden="true">◉</span>
+          <span class="service-name">Camera</span>
+          <strong id="camera-service">Not checked — start camera to test access</strong>
+        </div>
+        <div class="service-card">
+          <span class="service-symbol" aria-hidden="true">✦</span>
+          <span class="service-name">Local vision model</span>
+          <strong id="vision-service">Checking…</strong>
+        </div>
+        <div class="service-card">
+          <span class="service-symbol" aria-hidden="true">▤</span>
+          <span class="service-name">Tesseract OCR</span>
+          <strong id="ocr-service">Checking…</strong>
+        </div>
+        <div class="service-card">
+          <span class="service-symbol" aria-hidden="true">▦</span>
+          <span class="service-name">Local database</span>
+          <strong id="database-status">Checking…</strong>
+        </div>
+        <div class="service-card">
+          <span class="service-symbol" aria-hidden="true">◇</span>
+          <span class="service-name" data-i18n="objectServiceName">Local object identification</span>
+          <strong id="object-service">Checking…</strong>
+        </div>
+      </div>
+      <p class="help-text capability-note">
+        Scene and object descriptions use the local vision-language model.
+        Positions refer to the image, not physical distance. This is not a
+        validated detector and does not provide obstacle detection, navigation,
+        or movement safety guidance.
+      </p>
+    </section>
+
+    <section id="safety-notice" class="safety-notice panel" aria-labelledby="safety-heading" lang="en">
+      <h2 id="safety-heading">Important safety information</h2>
+      <p>
+        This early prototype is for supervised indoor testing only. It does not
+        detect obstacles or guide movement. It is not a replacement for a white
+        cane, guide dog, orientation-and-mobility skills, or assistance from
+        another person. Never rely on it to decide whether it is safe to cross
+        a road.
+      </p>
+      <p class="safety-language-note">
+        Safety information is intentionally kept in English until reviewed
+        translations are available.
+      </p>
+    </section>
+
+    <details class="privacy-notice panel" aria-labelledby="privacy-heading" lang="en">
+      <summary id="privacy-heading">
+        <span>Privacy at a glance</span>
+        <span class="privacy-summary-note">Image analysis stays local and requires your consent.</span>
+      </summary>
+      <div class="privacy-details">
+      <p>
+        The camera starts only after you activate a camera control or say
+        “Start camera” through consented push-to-talk. Captured images stay in
+        this browser until you agree and submit an image question, object or
+        scene request, or OCR request. Images may be held temporarily in browser/server
+        memory during analysis, but Project SEE does not save raw image files.
+      </p>
+      <p>
+        Image analysis is sent only to Ollama running on this device; remote
+        model hosts are blocked. Text recognition uses local Tesseract, and
+        speech uses your browser or operating-system voice. Some speech voices
+        may be provider-managed; check their privacy terms. Optional voice
+        commands use push-to-talk only after you check consent and press Listen.
+        The browser's speech-recognition provider may process microphone audio
+        outside this app; Project SEE does not send or store microphone audio.
+      </p>
+      <p>
+        Saved question/answer text is off by default. In Settings, use Clear
+        History or Delete Saved Data to remove local records; use “Clear image
+        and conversation” to remove the current image from this page. Short-lived
+        answer/task results stay in server memory only and are removed after
+        retrieval or expiry.
+      </p>
+      </div>
+    </details>
+
+    <section id="camera-panel" class="panel camera-panel" aria-labelledby="camera-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="cameraInput">CAMERA INPUT</p>
+          <h2 id="camera-heading" data-i18n="camera">Camera</h2>
+        </div>
+        <span id="camera-status" class="status-pill" role="status">Camera is off</span>
+      </div>
+      <p class="help-text" lang="en">
+        The live preview stays in this browser. A captured still goes to local
+        Project SEE services only when you submit a question, object/scene
+        request, or text-reading request and agree below; it is not sent to an
+        external service.
+      </p>
+      <div class="video-frame">
+        <video id="camera-preview" autoplay playsinline muted
+          aria-label="Live camera preview" data-i18n-aria-label="cameraPreview"></video>
+        <p id="camera-empty" class="video-empty">Camera preview is off.</p>
+      </div>
+      <div class="button-row" aria-label="Camera controls" data-i18n-aria-label="cameraControls">
+        <button id="start-camera" class="button button-primary" type="button"
+          aria-keyshortcuts="Alt+Shift+C" data-i18n="startCamera">
+          Start camera
+        </button>
+        <button id="stop-camera" class="button button-secondary" type="button" disabled data-i18n="stopCamera">
+          Stop camera
+        </button>
+      </div>
+      <p id="camera-message" class="message" role="status" aria-live="polite">
+        Start the camera when you are ready. Your browser may ask for permission.
+      </p>
+    </section>
+
+    <section class="panel assistant-panel" aria-labelledby="assistant-heading">
+      <p class="eyebrow" data-i18n="localAssistant">LOCAL VISION ASSISTANT</p>
+      <h2 id="assistant-heading" data-i18n="assistantTitle">Ask about a captured image</h2>
+      <p class="help-text">
+        <span data-i18n="assistantIntro">Capture a still image, then ask a question, identify visible objects, describe the scene, or request text reading. Nothing is sent for analysis until you submit a request and agree below. Analysis uses local services on this device. The captured image is never saved by this app.</span>
+      </p>
+      <p class="help-text" lang="en">
+        Optional analysis history stores up to 100 question/answer text entries
+        on this device only when enabled in personalized settings. Images are
+        never stored, and saved history is not used as AI context.
+      </p>
+      <div class="button-row">
+        <button id="capture-image" class="button button-primary" type="button" disabled data-i18n="capture">
+          Capture image
+        </button>
+        <button id="retake-image" class="button button-secondary" type="button" disabled data-i18n="retake">
+          Retake image
+        </button>
+        <button id="clear-context" class="button button-secondary" type="button" disabled data-i18n="clearContext">
+          Clear image and conversation
+        </button>
+        <button id="read-text" class="button button-secondary" type="button"
+          disabled aria-keyshortcuts="Alt+Shift+R" data-i18n="readText">
+          Read text from image
+        </button>
+        <button id="identify-objects" class="button button-secondary" type="button"
+          disabled data-i18n="identifyObjects">
+          Identify visible objects
+        </button>
+        <button id="describe-scene" class="button button-secondary" type="button"
+          disabled data-i18n="describeScene">
+          Describe this scene
+        </button>
+      </div>
+      <div id="snapshot-container" class="snapshot-container" hidden>
+        <p class="snapshot-label" data-i18n="snapshotLabel">Image used for this conversation</p>
+        <img id="snapshot-preview" alt="Captured image for the current conversation" data-i18n-alt="snapshotAlt">
+      </div>
+      <p id="assistant-status" class="message" role="status" aria-live="polite">
+        Checking local vision model…
+      </p>
+      <progress id="analysis-progress" aria-label="Image analysis or text recognition progress" hidden></progress>
+      <p id="ocr-status" class="message" role="status" aria-live="polite"></p>
+      <div id="conversation" class="conversation" role="log" lang="en"
+        aria-label="Conversation about the current captured image"
+        data-i18n-aria-label="conversationLabel"
+        aria-live="polite" aria-relevant="additions"></div>
+      <form id="question-form">
+        <label for="question-input" data-i18n="questionLabel">Your question about this image</label>
+        <textarea id="question-input" rows="2" maxlength="500"
+          placeholder="For example: What is in front of me?" data-i18n-placeholder="questionPlaceholder" required></textarea>
+        <label class="consent-label" lang="en">
+          <input id="image-consent" type="checkbox">
+          <span>I agree to send this captured image to local Project SEE services on this device for analysis.</span>
+        </label>
+        <p class="help-text" lang="en">
+          The assistant can be wrong or miss objects. It cannot assess obstacles,
+          distance, or whether it is safe to move. Keep using your established
+          mobility techniques.
+        </p>
+        <button id="ask-question" class="button button-primary" type="submit" disabled data-i18n="ask">
+          Ask about image
+        </button>
+      </form>
+      <div class="button-row">
+        <button id="repeat-answer" class="button button-secondary" type="button" disabled data-i18n="repeatAnswer">
+          Repeat last answer
+        </button>
+        <button id="stop-speech" class="button button-secondary" type="button" data-i18n="stopSpeaking">
+          Stop speaking
+        </button>
+      </div>
+    </section>
+
+    <section id="speech-panel" class="panel speech-panel" aria-labelledby="speech-heading">
+      <p class="eyebrow" data-i18n="audio">AUDIO</p>
+      <h2 id="speech-heading" data-i18n="speechTitle">Spoken messages</h2>
+      <p id="speech-status" class="help-text">
+        Browser speech output is available only if your browser supports it.
+        Audio is user-triggered; keep surrounding sounds audible.
+      </p>
+      <button id="repeat-message" class="button button-secondary" type="button"
+        aria-keyshortcuts="Alt+Shift+P" data-i18n="repeatMessage">
+        Repeat last message
+      </button>
+      <p id="speech-message" class="message" role="status" aria-live="polite">
+        No spoken message yet.
+      </p>
+      <h3 data-i18n="voiceCommandsHeading">Voice commands (push-to-talk)</h3>
+      <label class="consent-label" lang="en">
+        <input id="voice-command-consent" type="checkbox">
+        <span>
+          I agree to use the microphone for one voice command. My browser's
+          speech-recognition service may process audio outside Project SEE.
+          Audio is not sent to or stored by the Project SEE server.
+        </span>
+      </label>
+      <button id="voice-command-button" class="button button-secondary" type="button"
+        aria-pressed="false" disabled data-i18n="voiceCommandButton">
+        Listen for one command
+      </button>
+      <p id="voice-command-status" class="message" role="status" aria-live="polite" lang="en"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project SEE · Indoor-first prototype · Use only with a sighted safety partner.</p>
+  </footer>
+    </div>
+  </div>
+</body>
+</html>
